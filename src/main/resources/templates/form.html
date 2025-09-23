@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Einfaches Template Form</title>
+</head>
+<body>
+    <h1 th:text="${message}"></h1>
+    <hr>
+    <form action='./save' method='POST'>
+        Vorname: <input type='text' name='firstname'></br>
+        Nachname: <input type='text' name='lastname'></br>
+        <input type='submit' value='senden'>
+    </form>
+
+</body>
+</html>
