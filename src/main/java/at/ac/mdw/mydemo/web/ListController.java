@@ -22,13 +22,26 @@ public class ListController {
     private ListService service;
 
     @GetMapping("/users")
-    public String list(Model model) {
+    public String users(Model model) {
         List<UserData> users = new ArrayList<>();
-        users.add(new UserData(Long.valueOf(1), "Max", "Mustermann"));
-        users.add(new UserData(Long.valueOf(2), "Erika", "Musterfrau"));
         users.add(new UserData(Long.valueOf(3), "John", "Doe"));
         users.add(new UserData(Long.valueOf(4), "Jane", "Doe"));
         model.addAttribute("users", users);
+        model.addAttribute("message", "User List with test data");
+        return "list/users";
+    }
+
+    @GetMapping("/allusers")
+    public String allusers(Model model) {
+        List<UserData> users = new ArrayList<>();
+        try {
+            users = service.getAllUsers();
+        } catch (Exception ex) {
+            logger.log(Level.SEVERE, "Fehler beim Laden der Userliste", ex);
+            model.addAttribute("errorMessage", "Fehler beim Laden der Userliste: " + ex.getMessage());
+        }
+        model.addAttribute("users", users);
+        model.addAttribute("message", "User List from database");
         return "list/users";
     }
 

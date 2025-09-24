@@ -1,5 +1,7 @@
 package at.ac.mdw.mydemo.model;
 
+import at.ac.mdw.mydemo.domain.User;
+
 public class UserData {
     
     private Long id;
@@ -15,6 +17,13 @@ public class UserData {
         this.id = id;
         this.firstname = firstname;
         this.lastname = lastname;
+    }
+
+    public UserData(User user) {
+        super();
+        this.id = user.getId();
+        this.firstname = user.getFirstname();
+        this.lastname = user.getLastname();
     }
 
     public Long getId() {
