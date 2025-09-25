@@ -28,11 +28,11 @@ public class TemplateFormController {
     @PostMapping("/save")
     public String save(@ModelAttribute UserData data, Model model) {
         logger.log(Level.INFO, "calling save() method");
-        logger.log(Level.INFO, "firstname: " + data.getFirstname());
-        logger.log(Level.INFO, "lastname: " + data.getLastname());
+        logger.log(Level.INFO, "username: " + data.getUsername());
+        logger.log(Level.INFO, "password: " + data.getPassword());
         model.addAttribute("message", "Data from Template Form");
-        model.addAttribute("firstname", data.getFirstname());
-        model.addAttribute("lastname", data.getLastname());
+        model.addAttribute("username", data.getUsername());
+        model.addAttribute("password", data.getPassword());
         return "save";
     }
 

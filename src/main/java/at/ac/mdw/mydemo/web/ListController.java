@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.ui.Model;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
-import at.ac.mdw.mydemo.service.ListService;
+import at.ac.mdw.mydemo.service.UserService;
 import java.util.ArrayList;
 
 @Controller
@@ -19,13 +19,13 @@ public class ListController {
     public final static Logger logger = Logger.getLogger("at.ac.mdw.mydemo.ListController");
 
     @Autowired
-    private ListService service;
+    private UserService service;
 
     @GetMapping("/users")
     public String users(Model model) {
         List<UserData> users = new ArrayList<>();
-        users.add(new UserData(Long.valueOf(3), "John", "Doe"));
-        users.add(new UserData(Long.valueOf(4), "Jane", "Doe"));
+        users.add(new UserData(Long.valueOf(3), "max", "Test123!"));
+        users.add(new UserData(Long.valueOf(4), "joe", "123Test!"));
         model.addAttribute("users", users);
         model.addAttribute("message", "User List with test data");
         return "list/users";

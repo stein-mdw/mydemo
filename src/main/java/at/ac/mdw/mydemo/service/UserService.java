@@ -5,14 +5,14 @@ import java.util.List;
 import java.util.ArrayList;
 import at.ac.mdw.mydemo.domain.User;
 import at.ac.mdw.mydemo.model.UserData;
-import at.ac.mdw.mydemo.repository.ListRepository;
+import at.ac.mdw.mydemo.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 
 @Service
-public class ListService {
+public class UserService {
 
     @Autowired
-    private ListRepository repository;
+    private UserRepository repository;
 
     public List<User> findAllUsers() {
         return repository.findAll();
@@ -25,5 +25,10 @@ public class ListService {
             userList.add(new UserData(user));  
         }
         return userList;
+    }
+
+    public void saveUser(UserData data) {
+        User user = new User(data);
+        repository.save(user);
     }
 }

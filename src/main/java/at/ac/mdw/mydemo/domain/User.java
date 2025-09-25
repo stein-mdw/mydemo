@@ -1,5 +1,6 @@
 package at.ac.mdw.mydemo.domain;
 
+import at.ac.mdw.mydemo.model.UserData;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -12,18 +13,34 @@ public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(
+        strategy = GenerationType.SEQUENCE, 
+        generator = "user_seq_gen"
+    )
+    @SequenceGenerator(
+        name = "user_seq_gen",      // interner Generatorname
+        sequenceName = "user_seq",  // Name der Postgres-Sequence
+        allocationSize = 1          // Schrittweite (muss zur DB passen)
+    )
     private Long id;
-    private String firstname;
-    private String lastname;        
+    private String username;
+    private String password;        
 
     public User() {
         super();
     }
 
-    public User(String firstname, String lastname) {
+    public User(String username, String password) {
         super();
-        this.firstname = firstname;
-        this.lastname = lastname;
+        this.username = username;
+        this.password = password;
+    }
+
+    public User(UserData data) {
+        super();
+        this.username = data.getUsername();
+        this.password = data.getPassword();
     }
 
     public Long getId() {
@@ -34,25 +51,25 @@ public class User {
         this.id = id;
     }
 
-    public String getFirstname() {
-        return firstname;
+    public String getUsername() {
+        return username;
     }
 
-    public void setFirstname(String firstname) {
-        this.firstname = firstname;
+    public void setUsername(String username) {
+        this.username = username;
     }
 
-    public String getLastname() {
-        return lastname;
+    public String getPassword() {
+        return password;
     }
 
-    public void setLastname(String lastname) {
-        this.lastname = lastname;
+    public void setPassword(String password) {
+        this.password = password;
     }
 
     @Override
     public String toString() {
-        return "User [id=" + id + ", firstname=" + firstname + ", lastname=" + lastname + "]";
+        return "User [id=" + id + ", username=" + username + ", password=" + password + "]";
     }       
 
 }

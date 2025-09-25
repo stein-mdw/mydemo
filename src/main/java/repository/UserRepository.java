@@ -5,6 +5,7 @@ import org.springframework.stereotype.Repository;
 import at.ac.mdw.mydemo.domain.User;
 
 @Repository
-public interface ListRepository extends JpaRepository<User, Long> {
+public interface UserRepository extends JpaRepository<User, Long> {
     // findAll() ist bereits von JpaRepository enthalten
+    
 }

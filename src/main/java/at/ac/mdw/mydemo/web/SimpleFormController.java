@@ -21,8 +21,8 @@ public class SimpleFormController {
         String html = "<html><head>Einfaches GET Formular</head>"
             + "<body><h1>Mein Formular</h1><hr>"
             + "<form action='./save' method='GET'>"
-            + "Vorname: <input type='text' name='firstname'></br>"
-            + "Nachname:<input type='text' name='lastname'></br>"
+            + "Username: <input type='text' name='username'></br>"
+            + "Passwort:<input type='password' name='password'></br>"
             + "<input type='submit' value='senden'>"
             + "</form>"
             + "</body></html>";
@@ -30,11 +30,11 @@ public class SimpleFormController {
     }
 
     @GetMapping("/save")
-    public String save(@RequestParam String firstname, @RequestParam String lastname) {
+    public String save(@RequestParam String username, @RequestParam String password) {
         logger.log(Level.INFO, "calling save() method");
-        logger.log(Level.INFO, "firstname: " + firstname);
-        logger.log(Level.INFO, "lastname: " + lastname);
-        return "ok, recieved data: firstname: " + firstname + ", lastname: " + lastname;
+        logger.log(Level.INFO, "username: " + username);
+        logger.log(Level.INFO, "password: " + password);
+        return "ok, recieved data: username: " + username + ", password: " + password;
     }
 
 }

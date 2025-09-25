@@ -5,25 +5,25 @@ import at.ac.mdw.mydemo.domain.User;
 public class UserData {
     
     private Long id;
-    private String firstname;
-    private String lastname;
+    private String username;
+    private String password;
 
     public UserData() {
         super();
     }
 
-    public UserData(Long id, String firstname, String lastname) {
+    public UserData(Long id, String username, String password) {
         super();
         this.id = id;
-        this.firstname = firstname;
-        this.lastname = lastname;
+        this.username = username;
+        this.password = password;
     }
 
     public UserData(User user) {
         super();
         this.id = user.getId();
-        this.firstname = user.getFirstname();
-        this.lastname = user.getLastname();
+        this.username = user.getUsername();
+        this.password = user.getPassword();
     }
 
     public Long getId() {
@@ -34,20 +34,20 @@ public class UserData {
         this.id = id;
     }
 
-    public String getFirstname() {
-        return firstname;
+    public String getUsername() {
+        return username;
     }
 
-    public void setFirstname(String firstname) {
-        this.firstname = firstname;
+    public void setUsername(String username) {
+        this.username = username;
     }
 
-    public String getLastname() {
-        return lastname;
+    public String getPassword() {
+        return password;
     }
 
-    public void setLastname(String lastname) {
-        this.lastname = lastname;
+    public void setPassword(String password) {
+        this.password = password;
     }
     
 }

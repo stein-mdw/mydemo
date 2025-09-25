@@ -24,8 +24,8 @@ public class AdvancedFormController {
         String html = "<html><head>Einfaches POST Formular</head>"
             + "<body><h1>Mein Formular</h1><hr>"
             + "<form action='./save' method='POST'>"
-            + "Vorname: <input type='text' name='firstname'></br>"
-            + "Nachname:<input type='text' name='lastname'></br>"
+            + "Username: <input type='text' name='username'></br>"
+            + "Password:<input type='password' name='password'></br>"
             + "<input type='submit' value='senden'>"
             + "</form>"
             + "</body></html>";
@@ -35,9 +35,9 @@ public class AdvancedFormController {
     @PostMapping("/save")
     public String save(@ModelAttribute UserData data) {
         logger.log(Level.INFO, "calling save() method");
-        logger.log(Level.INFO, "firstname: " + data.getFirstname());
-        logger.log(Level.INFO, "lastname: " + data.getLastname());
-        return "ok, recieved data: firstname: " + data.getFirstname() + ", lastname: " + data.getLastname();
+        logger.log(Level.INFO, "username: " + data.getUsername());
+        logger.log(Level.INFO, "password: " + data.getPassword());
+        return "ok, recieved data: username: " + data.getUsername() + ", password: " + data.getPassword();
     }
     
 }

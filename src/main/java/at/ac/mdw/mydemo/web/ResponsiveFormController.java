@@ -12,12 +12,17 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.beans.factory.annotation.Autowired;
+import at.ac.mdw.mydemo.service.UserService;
 
 @Controller
 @RequestMapping("/responsive")
 public class ResponsiveFormController {
 
     private final static Logger logger = Logger.getLogger("at.ac.mdw.mydemo.ResponsiveFormController");
+
+    @Autowired
+    private UserService service;
 
     @GetMapping("/form")
     public String form(Model model) {
@@ -28,11 +33,14 @@ public class ResponsiveFormController {
     @PostMapping("/save")
     public String save(@ModelAttribute UserData data, Model model) {
         logger.log(Level.INFO, "calling save() method");
-        logger.log(Level.INFO, "firstname: " + data.getFirstname());
-        logger.log(Level.INFO, "lastname: " + data.getLastname());
+        logger.log(Level.INFO, "username: " + data.getUsername());
+        logger.log(Level.INFO, "password: " + data.getPassword());
+
+        service.saveUser(data);
+
         model.addAttribute("message", "Data from Template Form");
-        model.addAttribute("firstname", data.getFirstname());
-        model.addAttribute("lastname", data.getLastname());
+        model.addAttribute("username", data.getUsername());
+        model.addAttribute("password", data.getPassword());
         return "responsive/save";
     }
 
